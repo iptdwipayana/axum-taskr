@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/taskr_app",
+    "crates/taskr_db",
+    "crates/taskr_domain",
+    "crates/taskr_http",
+    "crates/taskr_security",
+    "crates/taskr_server",
+]
+
+[workspace.package]
+rust-version = "1.88.0"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/iptdwipayana/axum-taskr"
+publish = false
+
+[workspace.dependencies]
+taskr_app = { path = "crates/taskr_app" }
+taskr_db = { path = "crates/taskr_db" }
+taskr_domain = { path = "crates/taskr_domain" }
+taskr_http = { path = "crates/taskr_http" }
+taskr_security = { path = "crates/taskr_security" }
+
+async-trait = "0.1"
+axum = { version = "0.8", default-features = false }
+bcrypt = "0.19"
+config = { version = "0.15", default-features = false }
+jsonwebtoken = { version = "11", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false }
+time = { version = "0.3", default-features = false }
+tokio = { version = "1", default-features = false }
+tower = { version = "0.5", default-features = false }
+tower-http = { version = "0.6", default-features = false }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false }
+uuid = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+todo = "warn"
+dbg_macro = "warn"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"

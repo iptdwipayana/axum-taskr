@@ -1,0 +1,15 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+too-many-arguments-threshold = 6
+
+disallowed-macros = [
+    { path = "std::println", reason = "use tracing" },
+    { path = "std::eprintln", reason = "use tracing" },
+    { path = "std::dbg", reason = "remove before commit" },
+]
+
+disallowed-methods = [
+    { path = "std::env::var", reason = "read configuration in taskr_server::settings only" }
+]

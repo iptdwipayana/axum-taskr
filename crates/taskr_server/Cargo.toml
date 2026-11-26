@@ -1,0 +1,18 @@
+[package]
+name = "taskr_server"
+rust-version.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+taskr_app.workspace = true
+taskr_db.workspace = true
+taskr_domain.workspace = true
+taskr_http.workspace = true
+taskr_security.workspace = true
+
+[lints]
+workspace = true
